@@ -5,14 +5,16 @@ const out = '.vercel/output', web = out + '/static', fn = out + '/functions/api/
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(fn, { recursive: true });
 fs.cpSync('app', web, { recursive: true });
-if (env !== 'production') {
-  fs.copyFileSync('scripts/readonly.js', web + '/readonly.js');
+const inject = (src) => {
   for (const name of ['index.html', 'app.html']) {
     const file = web + '/' + name, html = fs.readFileSync(file, 'utf8');
     if (!/<head[^>]*>/.test(html)) throw new Error('No <head> in ' + name);
-    fs.writeFileSync(file, html.replace(/<head[^>]*>/, '$&<script src="/readonly.js"></script>'));
+    fs.copyFileSync('scripts/' + src, web + '/' + src);
+    fs.writeFileSync(file, html.replace(/<head[^>]*>/, (h) => h + '<script src="/' + src + '"></script>'));
   }
-}
+};
+if (env !== 'production') inject('readonly.js');
+inject('offline.js');
 const list = fs.readFileSync('app/affirm.js', 'utf8').split('\n').slice(3, 6);
 if (!list[0].startsWith('const LINES=') || !list[2].startsWith('const pickLine=')) throw new Error('affirm.js layout changed');
 const handler = `
