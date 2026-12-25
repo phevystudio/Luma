@@ -78,7 +78,7 @@ async function putMany(s,arr){arr.forEach(o=>upd(s,o));try{await repo.putMany(s,
 async function del(s,id){S[s]=S[s].filter(x=>x.id!==id);try{await repo.remove(s,id)}catch(e){fail(e)}}
 async function delMany(s,ids){const k=new Set(ids);S[s]=S[s].filter(x=>!k.has(x.id));try{await repo.removeMany(s,ids)}catch(e){fail(e)}}
 async function saveSet(){try{await repo.put('settings',S.set)}catch(e){fail(e)}}
-async function load(){for(const s of STORES){const a=await repo.list(s);if(s==='settings'){if(a[0])S.set=Object.assign({id:'main',weekStart:1,name:'',undo:null},a[0])}else S[s]=a}}
+async function load(){for(const s of STORES){const a=await repo.list(s);if(s==='settings'){if(a[0])S.set=Object.assign({id:'main',weekStart:1,name:'',undo:null},a[0])}else S[s]=a}S.ready=USER&&USER.id}
 /* ---------- helpers ---------- */
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
