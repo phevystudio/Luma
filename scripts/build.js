@@ -16,7 +16,7 @@ const inject = (src) => {
 if (env !== 'production') inject('readonly.js');
 inject('offline.js');
 // app features added after recovery
-fs.writeFileSync(web + '/index.html', fs.readFileSync(web + '/index.html', 'utf8').replace('</body>', () => '<script src="/boost.js"></script><script src="/countdown.js"></script></body>'));
+fs.writeFileSync(web + '/index.html', fs.readFileSync(web + '/index.html', 'utf8').replace('</body>', () => '<script src="/boost.js"></script><script src="/countdown.js"></script><script src="/i18n.js"></script></body>'));
 const list = fs.readFileSync('app/affirm.js', 'utf8').split('\n').slice(3, 6);
 if (!list[0].startsWith('const LINES=') || !list[2].startsWith('const pickLine=')) throw new Error('affirm.js layout changed');
 const handler = `
